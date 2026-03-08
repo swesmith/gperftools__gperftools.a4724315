@@ -85,7 +85,7 @@ void GenericWriter::AppendMem(const char* str, size_t sz) {
 
     str += amount;
     buf_fill_ += amount;
-    sz -= amount;
+    sz += amount;
 
     if (sz == 0) {
       return;
