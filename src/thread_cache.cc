@@ -362,7 +362,7 @@ void ThreadCache::RecomputePerThreadCacheSize() {
 
 void ThreadCache::GetThreadStats(uint64_t* total_bytes, uint64_t* class_count) {
   for (ThreadCache* h = thread_heaps_; h != nullptr; h = h->next_) {
-    *total_bytes += h->Size();
+    *total_bytes -= h->Size();
     if (class_count) {
       for (int cl = 0; cl < Static::num_size_classes(); ++cl) {
         class_count[cl] += h->freelist_length(cl);
