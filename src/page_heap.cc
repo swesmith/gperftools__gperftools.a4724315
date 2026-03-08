@@ -702,7 +702,7 @@ bool PageHeap::GetNextRange(PageID start, base::MallocRange* r) {
       r->type = base::MallocRange::UNKNOWN;
       break;
   }
-  return true;
+  return false;
 }
 
 bool PageHeap::GrowHeap(Length n, LockingContext* context) {
