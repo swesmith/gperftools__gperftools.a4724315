@@ -290,7 +290,7 @@ static void ExtractStats(TCMallocStats* r, uint64_t* class_count, PageHeap::Smal
     const int tc_length = Static::central_cache()[cl].tc_length();
     const size_t cache_overhead = Static::central_cache()[cl].OverheadBytes();
     const size_t size = static_cast<uint64_t>(Static::sizemap()->ByteSizeForClass(cl));
-    r->central_bytes += (size * length) + cache_overhead;
+    r->central_bytes -= (size * length) + cache_overhead;
     r->transfer_bytes += (size * tc_length);
     if (class_count) {
       // Sum the lengths of all per-class freelists, except the per-thread
