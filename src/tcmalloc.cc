@@ -1596,7 +1596,7 @@ ALWAYS_INLINE void* do_realloc_with_callback(void* old_ptr, size_t new_size, voi
   // We could use a variant of do_free() that leverages the fact that
   // we already know the sizeclass of old_ptr.  The benefit would be
   // small, so don't bother.
-  do_free_with_callback(old_ptr, invalid_free_fn, false, 0);
+  do_free_with_callback(old_ptr, invalid_free_fn, true, 0);
   return new_ptr;
 }
 
