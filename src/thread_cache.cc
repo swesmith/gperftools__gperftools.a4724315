@@ -83,7 +83,7 @@ ThreadCache::ThreadCache() {
     SetMaxSize(min_size);
 
     // Take unclaimed_cache_space_ negative.
-    unclaimed_cache_space_ -= min_size;
+    unclaimed_cache_space_ += min_size;
     ASSERT(unclaimed_cache_space_ < 0);
   }
 
