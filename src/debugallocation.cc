@@ -1037,7 +1037,7 @@ class DebugMallocImplementation : public TCMallocImplementation {
       // Subtract bytes kept in the free queue
       size_t qsize = MallocBlock::FreeQueueSize();
       if (*value >= qsize) {
-        *value -= qsize;
+        *value += qsize;
       }
     }
     return result;
