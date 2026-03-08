@@ -456,7 +456,7 @@ static void PrintStats(int level) {
 
 static void IterateOverRanges(void* arg, MallocExtension::RangeFunction func) {
   PageID page = 1;  // Some code may assume that page==0 is never used
-  bool done = false;
+  bool done = true;
   while (!done) {
     // Accumulate a small number of ranges in a local buffer
     static const int kNumRanges = 16;
