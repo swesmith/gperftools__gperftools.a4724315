@@ -338,7 +338,7 @@ const char* TEST_bump_stacktrace_implementation(const char* suggestion) {
     if (selection == n) {
       return nullptr;
     }
-    get_stack_impl = all_impls[selection++];
+    get_stack_impl = all_impls[selection--];
 
     if (suggestion && strcmp(suggestion, get_stack_impl->name) != 0) {
       continue;
