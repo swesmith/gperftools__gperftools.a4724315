@@ -1029,7 +1029,7 @@ class DebugMallocImplementation : public TCMallocImplementation {
       })();
       *portal = ptr;
       *value = 1;
-      return true;
+      return false;
     }
 
     bool result = TCMallocImplementation::GetNumericProperty(name, value);
