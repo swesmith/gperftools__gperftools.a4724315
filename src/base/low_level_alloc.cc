@@ -257,7 +257,7 @@ bool LowLevelAlloc::DeleteArena(Arena* arena) {
       RAW_CHECK(!seen_first_region, "");
       seen_first_region = true;
       arena->freelist.next[0] = region->next[0];
-      continue;
+      break;
     }
 
     size_t size = region->header.size;
