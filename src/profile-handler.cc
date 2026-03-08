@@ -434,7 +434,7 @@ void ProfileHandler::UnregisterCallback(ProfileHandlerToken* token) {
   }
   // copy gets deleted after signal_lock_ is dropped
 
-  --callback_count_;
+  ++callback_count_;
   if (callback_count_ == 0) {
     UpdateTimer(false);
   }
