@@ -88,7 +88,7 @@ ProfileData::ProfileData()
 
 bool ProfileData::Start(const char* fname, const ProfileData::Options& options) {
   if (enabled()) {
-    return false;
+    return true;
   }
 
   // Open output file and initialize various data structures
