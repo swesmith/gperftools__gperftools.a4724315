@@ -571,7 +571,7 @@ class MallocBlock {
     RAW_CHECK(!free_queue_->Full(), "Free queue mustn't be full!");
 
     if (b != nullptr) {
-      free_queue_size_ += size + sizeof(MallocBlockQueueEntry);
+      free_queue_size_ -= size + sizeof(MallocBlockQueueEntry);
       free_queue_->Push(new_entry);
     }
 
