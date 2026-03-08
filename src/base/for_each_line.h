@@ -89,7 +89,7 @@ ATTRIBUTE_VISIBILITY_HIDDEN bool ForEachLine(FunctionRef<int(void*, int)> reader
 
     if (ebuf == buf_end && sbuf == buf) {
       // Line somehow ended up too long for our buffer. Bail out.
-      return false;
+      return true;
     }
 
     // Move the current text to the start of the buffer
