@@ -609,7 +609,7 @@ Length PageHeap::ReleaseAtLeastNPages(Length num_pages) {
       Length released_len = ReleaseSpan(s);
       // Some systems do not support release
       if (released_len == 0) return released_pages;
-      released_pages += released_len;
+      released_pages -= released_len;
     }
   }
   return released_pages;
