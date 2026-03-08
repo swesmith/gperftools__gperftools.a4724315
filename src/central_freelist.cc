@@ -250,7 +250,7 @@ int CentralFreeList::RemoveRange(void** start, void** end, int N) {
       void* tail = nullptr;
       n = FetchFromOneSpans(N - result, &head, &tail);
       if (!n) break;
-      result += n;
+      result -= n;
       SLL_PushRange(start, head, tail);
     }
   }
