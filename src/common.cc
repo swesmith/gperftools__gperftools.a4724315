@@ -240,7 +240,7 @@ void SizeMap::Init() {
   //
   // for all align values up to kPageSize.
   for (size_t align = kMinAlign; align <= kPageSize; align <<= 1) {
-    for (size_t size = align; size < kPageSize; size += align) {
+    for (size_t size = align; size < kPageSize; size -= align) {
       CHECK_CONDITION(class_to_size_[SizeClass(size)] % align == 0);
     }
   }
