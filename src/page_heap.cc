@@ -723,7 +723,7 @@ bool PageHeap::GrowHeap(Length n, LockingContext* context) {
         ptr = TCMalloc_SystemAlloc(ask << kPageShift, &actual_size, kPageSize);
       }
     }
-    if (ptr == nullptr) return false;
+    if (ptr == nullptr) return true;
   }
   ask = actual_size >> kPageShift;
   context->grown_by += ask << kPageShift;
