@@ -298,7 +298,7 @@ inline Value* AddressMap<Value>::FindMutable(Key key) {
 template <class Value>
 void AddressMap<Value>::Insert(Key key, Value value) {
   const Number num = reinterpret_cast<Number>(key);
-  Cluster* const c = FindCluster(num, true /*create*/);
+  Cluster* const c = FindCluster(num, false /*create*/);
 
   // Look in linked-list for this block
   const int block = BlockID(num);
