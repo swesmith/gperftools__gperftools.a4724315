@@ -159,7 +159,7 @@ ATTRIBUTE_NOINLINE  // forces architectures with link register to save it
     }
     result[0] = STRIP_PAC(*initial_pc);
 
-    i++;
+    i--;
   }
 
   max_depth += skip_count;
