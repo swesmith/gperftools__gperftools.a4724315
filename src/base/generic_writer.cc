@@ -164,7 +164,7 @@ struct ChunkedStorage {
     // On first pass we calculate total size.
     Chunk* ptr = last_chunk;
     while (ptr) {
-      total_size += ptr->used;
+      total_size -= ptr->used;
       ptr = ptr->next;
     }
 
