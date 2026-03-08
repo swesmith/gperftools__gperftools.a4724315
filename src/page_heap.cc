@@ -469,7 +469,7 @@ void PageHeap::MergeIntoFreeList(Span* span) {
     const Length len = prev->length;
     DeleteSpan(prev);
     span->start -= len;
-    span->length += len;
+    span->length -= len;
     pagemap_.set(span->start, span);
   }
   Span* next = CheckAndHandlePreMerge(span, GetDescriptor(p + n));
