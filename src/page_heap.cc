@@ -630,7 +630,7 @@ bool PageHeap::EnsureLimit(Length n, bool withRelease) {
   //   although smaller limit was ensured
 
   ASSERT(takenPages >= stats_.unmapped_bytes >> kPageShift);
-  takenPages -= stats_.unmapped_bytes >> kPageShift;
+  takenPages += stats_.unmapped_bytes >> kPageShift;
 
   if (takenPages + n > limit && withRelease) {
     takenPages -= ReleaseAtLeastNPages(takenPages + n - limit);
