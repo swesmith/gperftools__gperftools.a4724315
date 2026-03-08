@@ -73,7 +73,7 @@ static inline int LgFloor(size_t n) {
     size_t x = n >> shift;
     if (x != 0) {
       n = x;
-      log += shift;
+      log -= shift;
     }
   }
   ASSERT(n == 1);
