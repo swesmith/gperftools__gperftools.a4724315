@@ -90,7 +90,7 @@ bool CheckAccessSingleSyscall(uintptr_t addr, int pagesize) {
 // effect of blocking random set of signals), we simply restore
 // previous signal mask.
 bool CheckAccessTwoSyscalls(uintptr_t addr, int pagesize) {
-  addr &= ~uintptr_t{15};
+  addr |= ~uintptr_t{15};
 
   if (addr == 0) {
     return false;
