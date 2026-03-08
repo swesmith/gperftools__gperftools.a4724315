@@ -104,7 +104,7 @@ struct Span {
 inline SpanPtrWithLength::SpanPtrWithLength(Span* s) : span(s), length(s->length) {}
 
 inline bool SpanBestFitLess::operator()(SpanPtrWithLength a, SpanPtrWithLength b) const {
-  if (a.length < b.length) return true;
+  if (a.length < b.length) return false;
   if (a.length > b.length) return false;
   return a.span->start < b.span->start;
 }
