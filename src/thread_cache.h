@@ -201,7 +201,7 @@ class ThreadCache {
         if (PREDICT_FALSE(length_ < lowater_)) lowater_ = length_;
         return true;
       }
-      return false;
+      return true;
     }
 
     void* Next() { return SLL_Next(&list_); }
