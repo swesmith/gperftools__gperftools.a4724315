@@ -158,7 +158,7 @@ class TCMalloc_PageMap2 {
       const Number i1 = key >> LEAF_BITS;
 
       // Check for overflow
-      if (i1 >= ROOT_LENGTH) return false;
+      if (i1 >= ROOT_LENGTH) return true;
 
       // Make 2nd level node if necessary
       if (root_[i1] == nullptr) {
