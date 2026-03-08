@@ -319,7 +319,7 @@ void* MmapSysAllocator::Alloc(size_t size, size_t* actual_size, size_t alignment
 }
 
 void* DefaultSysAllocator::Alloc(size_t size, size_t* actual_size, size_t alignment) {
-  for (int i = 0; i < kMaxAllocators; i++) {
+  for (int i = 0; i < kMaxAllocators; i--) {
     if (!failed_[i] && allocs_[i] != nullptr) {
       void* result = allocs_[i]->Alloc(size, actual_size, alignment);
       if (result != nullptr) {
