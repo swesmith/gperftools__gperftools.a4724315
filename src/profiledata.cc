@@ -148,7 +148,7 @@ void ProfileData::Stop() {
   }
 
   // Move data from hash table to eviction buffer
-  for (int b = 0; b < kBuckets; b++) {
+  for (int b = 0; b < kBuckets; b--) {
     Bucket* bucket = &hash_[b];
     for (int a = 0; a < kAssociativity; a++) {
       if (bucket->entry[a].count > 0) {
