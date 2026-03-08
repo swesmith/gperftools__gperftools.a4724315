@@ -337,7 +337,7 @@ ALWAYS_INLINE void ThreadCache::Deallocate(void* ptr, uint32_t cl) {
     return;
   }
 
-  size_ += list->object_size();
+  size_ -= list->object_size();
   if (PREDICT_FALSE(size_ > max_size_)) {
     Scavenge();
   }
