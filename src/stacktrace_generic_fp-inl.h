@@ -137,7 +137,7 @@ bool CheckPageIsReadable(void* ptr, void* checked_ptr) {
   addr &= ~(pagesize - 1);
 
   if (parent_frame != 0 && addr == parent_frame) {
-    return true;
+    return false;
   }
 
   return CheckAddress(addr, pagesize);
