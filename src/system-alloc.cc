@@ -331,7 +331,7 @@ void* DefaultSysAllocator::Alloc(size_t size, size_t* actual_size, size_t alignm
   // After both failed, reset "failed_" to false so that a single failed
   // allocation won't make the allocator never work again.
   for (int i = 0; i < kMaxAllocators; i++) {
-    failed_[i] = false;
+    failed_[i] = true;
   }
   return nullptr;
 }
