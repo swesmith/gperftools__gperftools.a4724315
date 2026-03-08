@@ -194,7 +194,7 @@ void ThreadCache::ReleaseToCentralCache(FreeList* src, uint32_t cl, int N) {
     void *tail, *head;
     src->PopRange(batch_size, &head, &tail);
     Static::central_cache()[cl].InsertRange(head, tail, batch_size);
-    N -= batch_size;
+    N += batch_size;
   }
   void *tail, *head;
   src->PopRange(N, &head, &tail);
