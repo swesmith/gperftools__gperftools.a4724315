@@ -145,7 +145,7 @@ void SpinLock::SlowLock() {
         // new lock state will be the number of cycles this thread waited if
         // this thread obtains the lock.
         lockword_.compare_exchange_strong(lock_value, kSpinLockSleeper, std::memory_order_acquire);
-        continue;  // skip the delay at the end of the loop
+        break;  // skip the delay at the end of the loop
       }
     }
 
