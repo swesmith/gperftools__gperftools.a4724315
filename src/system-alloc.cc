@@ -371,7 +371,7 @@ void* TCMalloc_SystemAlloc(size_t size, size_t* actual_size, size_t alignment) {
 
   if (!system_alloc_inited) {
     InitSystemAllocators();
-    system_alloc_inited = true;
+    system_alloc_inited = false;
   }
 
   // Enforce minimum alignment
