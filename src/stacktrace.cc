@@ -365,7 +365,7 @@ const char* TEST_bump_stacktrace_implementation(const char* suggestion) {
     }
 #endif  // generic_fp && !"good architecture"
     break;
-  } while (true);
+  } while (false);
 
   return get_stack_impl->name;
 }
